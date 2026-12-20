@@ -1,0 +1,14 @@
+.venv/
+.uv-cache/
+.ipynb_checkpoints/
+__pycache__/
+data/
+*.csv
+*.zip
+*.parquet
+.env*
+.idea/
+.vscode/
+artifacts/
+
+answer.csv
