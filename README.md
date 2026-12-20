@@ -2,19 +2,21 @@
 
 ## Запуск
 
-Нужны Python 3.12 и видеокарта NVIDIA с поддержкой CUDA и BF16. Поместите `train.csv`, `val.csv` и `test.csv` в папку `data/` в корне проекта. Запустите PowerShell в корне проекта.
+Нужны Python 3.12 и видеокарта NVIDIA с поддержкой CUDA и BF16. Поместите `val.csv` и `test.csv` в папку `data/` в корне проекта. Для обучения также добавьте `train.csv`. Откройте PowerShell в корне проекта.
 
 ```powershell
 py -3.12 -m venv .venv
 $python = ".\.venv\Scripts\python.exe"
 & $python -m pip install -r requirements-torch.txt
 & $python -m pip install -r requirements.txt
-& $python run.py
+& $python run.py --pretrained
 ```
 
-Скрипт трижды дообучит ruRoBERTa-large на одних и тех же данных с разными значениями seed (42, 17 и 73). Для каждого диалога он выберет самый частый ответ, включая `NONE`. Если все три ответа разные, возьмёт ответ модели с seed 42.
+**Готовые модели.** При первом запуске скрипт скачает исходный ruRoBERTa-large с Hugging Face и изменения весов трёх моделей из GitHub Releases (всего около 5,1 ГБ). Файлы сохранятся в `artifacts/`. Повторный запуск той же команды использует кеш. Результаты — `answer.csv` в корне проекта и метрики на val в `artifacts/metrics.json`.
 
-Результат — `answer.csv` в корне проекта. Повторный запуск без обучения — `& $python run.py --predict`.
+**Самостоятельное обучение.** Команда `& $python run.py` трижды дообучит ruRoBERTa-large на одних данных с разными seed (42, 17 и 73) и создаст `answer.csv`. Для повторного запуска с собственными весами используйте `& $python run.py --predict`.
+
+В обоих режимах для каждого диалога выбирается самый частый ответ трёх моделей, включая `NONE`. Если все ответы разные, берётся ответ модели с seed 42.
 
 ## Качество решения
 
